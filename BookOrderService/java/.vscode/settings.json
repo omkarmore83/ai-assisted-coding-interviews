@@ -1,0 +1,5 @@
+{
+    "java.format.settings.url": ".vscode/java-formatter.xml",
+    "maven.executable.path": "C:\\Users\\madhurta\\Downloads\\ai_assisted_coding\\apache-maven-3.9.12\\bin\\mvn",
+    "maven.terminal.useJavaHome": true,
+}

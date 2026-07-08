@@ -1,0 +1,7 @@
+inventory:
+- source: DirectOwners
+  items:
+  - id: madhurta@microsoft.com
+  - id: omkarm@microsoft.com
+  - id: guptaama@microsoft.com
+  isProduction: false
