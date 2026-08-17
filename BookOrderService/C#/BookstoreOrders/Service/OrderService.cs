@@ -84,7 +84,7 @@ public class OrderService
             decimal result = ProcessOrder(order, discountCode);
             if (result < 0)
             {
-                orderBatch.Remove(order); // remove failed order from the batch
+                orderBatch.Remove(order);
             }
             else
             {

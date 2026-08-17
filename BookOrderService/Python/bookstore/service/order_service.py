@@ -71,7 +71,7 @@ class OrderService:
         for order in order_batch:
             result = self.process_order(order, discount_code)
             if result < 0:
-                order_batch.remove(order)  # remove failed order from the batch
+                order_batch.remove(order)
             else:
                 results[order_num] = result
             order_num += 1

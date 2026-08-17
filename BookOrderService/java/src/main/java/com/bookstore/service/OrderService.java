@@ -83,7 +83,7 @@ public class OrderService {
         for (List<OrderItem> order : orderBatch) {
             double result = processOrder(order, discountCode);
             if (result < 0) {
-                orderBatch.remove(order);   // remove failed order from the batch
+                orderBatch.remove(order);
             } else {
                 results.put(orderNum, result);
             }
