@@ -57,7 +57,7 @@ Use this repo to either learn from existing interview problems OR contribute how
 
 _anyone can add a new example, in a new directory and add it here with a short description for others to pick from_
 
-1. **Book Order Service** - A simple in-memory ISBN based ordering service, with bugs and feature request. Contains candidate setup readme (which can be shared in advance with the candidate) and candidate interview readme for conducting the interview. An interviewer readme is also available for reference and evaluation criteria. Available in [C#](/BookOrderService/C%23/), [Java](/BookOrderService/java/) and [Python](/BookOrderService/Python/)
+1. **Book Order Service** - A simple in-memory ISBN based ordering service, with bugs and feature request. Contains candidate setup readme (which can be shared in advance with the candidate) and candidate interview readme for conducting the interview. Available in [C#](/BookOrderService/C%23/), [Java](/BookOrderService/java/) and [Python](/BookOrderService/Python/)
 
 <!-----------------------[  Contributing  ]-----------------<recommended> section below------------------>
 ## Contributing

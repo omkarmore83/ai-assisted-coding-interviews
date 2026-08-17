@@ -39,7 +39,6 @@ class OrderService:
         for item in items:
             book = self._inventory.find_book(item.isbn)
 
-            # BUG: missing multiplication by item.quantity — treats every line as qty 1
             line_total = book.price
 
             # Apply bulk discount if applicable
@@ -69,8 +68,6 @@ class OrderService:
         results: dict[int, float] = {}
         order_num = 1
 
-        # BUG: modifying a list while iterating over it — raises RuntimeError
-        # or silently skips elements
         for order in order_batch:
             result = self.process_order(order, discount_code)
             if result < 0:
