@@ -25,8 +25,6 @@ public class DiscountService
     {
         if (code is null) return 0;
 
-        // BUG: uses ReferenceEquals (identity check) instead of == or .Equals()
-        // For dynamically-constructed strings this will fail.
         foreach (var entry in _discountCodes)
         {
             if (ReferenceEquals(entry.Key, code))
@@ -43,7 +41,6 @@ public class DiscountService
     /// </summary>
     public double GetBulkDiscountPercent(int quantity)
     {
-        // BUG: off-by-one — doc says "10 or more" but code requires > 10
         if (quantity > 10)
         {
             return 5.0;

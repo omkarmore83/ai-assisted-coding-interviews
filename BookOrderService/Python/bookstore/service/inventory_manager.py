@@ -21,13 +21,11 @@ class InventoryManager:
 
     def get_stock(self, isbn: str) -> int:
         """Return the current stock level for a given ISBN."""
-        # BUG: dict[key] raises KeyError for unknown keys instead of returning 0
         return self._stock[isbn]
 
     def reserve_stock(self, isbn: str, quantity: int) -> bool:
         """Attempt to reserve the requested quantity.
         Returns True if the reservation was successful, False if insufficient stock."""
-        # BUG: check-then-act is not atomic — race condition under threading
         available = self._stock.get(isbn, 0)
         if available >= quantity:
             self._stock[isbn] = available - quantity
