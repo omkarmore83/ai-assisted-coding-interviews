@@ -54,7 +54,6 @@ public class App {
         List<OrderItem> order2 = List.of(
                 new OrderItem("978-0-59-651798-7", 3)
         );
-        // Simulating code entered by user at runtime
         String code = new String("SAVE10");
         double total2 = orderService.processOrder(order2, code);
         System.out.printf("    Result:   $%.2f%n", total2);

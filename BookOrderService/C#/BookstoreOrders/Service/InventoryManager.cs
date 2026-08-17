@@ -28,7 +28,6 @@ public class InventoryManager
     /// </summary>
     public int GetStock(string isbn)
     {
-        // BUG: Dictionary indexer throws KeyNotFoundException for unknown keys
         return _stock[isbn];
     }
 
@@ -38,7 +37,6 @@ public class InventoryManager
     /// </summary>
     public bool ReserveStock(string isbn, int quantity)
     {
-        // BUG: check-then-act is not atomic — race condition under multi-threading
         int available = _stock.GetValueOrDefault(isbn, 0);
         if (available >= quantity)
         {

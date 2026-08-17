@@ -52,8 +52,7 @@ def main() -> None:
     print("    3x Head First Design Patterns ($39.99) with 10% off")
 
     order2 = [OrderItem("978-0-59-651798-7", 3)]
-    # Simulating code entered by user at runtime (non-interned string)
-    code = "".join(["S", "A", "V", "E", "1", "0"])
+    code = bytearray(b"SAVE10").decode()
     total2 = order_service.process_order(order2, code)
     print(f"    Result:   ${total2:.2f}")
     print(f"    Expected: $107.97\n")

@@ -52,7 +52,6 @@ public class BookStoreTest
     {
         // $25.00 with 10% off → $22.50
         var order = new List<OrderItem> { new("ISBN-001", 1) };
-        // Non-interned string — simulates runtime input
         string userCode = string.Concat("SAVE", "10");
         var total = _orderService.ProcessOrder(order, userCode);
         Assert.Equal(22.50m, total);

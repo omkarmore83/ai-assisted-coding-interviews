@@ -47,7 +47,6 @@ public class OrderService
         {
             var book = _inventory.FindBook(item.Isbn)!;
 
-            // BUG: missing multiplication by item.Quantity — treats every line as qty 1
             decimal lineTotal = book.Price;
 
             // Apply bulk discount if applicable
@@ -80,8 +79,6 @@ public class OrderService
         var results = new Dictionary<int, decimal>();
         int orderNum = 1;
 
-        // BUG: modifying a list while iterating over it with foreach
-        // throws InvalidOperationException in C#
         foreach (var order in orderBatch)
         {
             decimal result = ProcessOrder(order, discountCode);

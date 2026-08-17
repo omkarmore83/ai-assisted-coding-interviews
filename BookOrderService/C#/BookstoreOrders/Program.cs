@@ -43,7 +43,6 @@ var order2 = new List<OrderItem>
 {
     new("978-0-59-651798-7", 3)
 };
-// Simulating code entered by user at runtime (non-interned string)
 string code = string.Concat("SAVE", "10");
 var total2 = orderService.ProcessOrder(order2, code);
 Console.WriteLine($"    Result:   ${total2:F2}");

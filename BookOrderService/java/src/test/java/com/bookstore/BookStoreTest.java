@@ -70,7 +70,7 @@ class BookStoreTest {
     void couponSave10_shouldApply10PercentDiscount() {
         // $25.00 with 10% off → $22.50
         List<OrderItem> order = List.of(new OrderItem("ISBN-001", 1));
-        String userCode = new String("SAVE10"); // not interned — simulates runtime input
+        String userCode = new String("SAVE10");
         double total = orderService.processOrder(order, userCode);
         assertEquals(22.50, total, 0.01,
                 "$25.00 with 10% off should be $22.50");

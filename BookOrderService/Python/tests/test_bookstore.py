@@ -58,8 +58,7 @@ class TestDiscounts:
         """$25.00 with 10% off → $22.50"""
         _, _, order_service = services
         order = [OrderItem("ISBN-001", 1)]
-        # Non-interned string — simulates runtime input
-        user_code = "".join(["S", "A", "V", "E", "1", "0"])
+        user_code = bytearray(b"SAVE10").decode()
         total = order_service.process_order(order, user_code)
         assert total == pytest.approx(22.50, abs=0.01), \
             "$25.00 with 10% off should be $22.50"
@@ -68,7 +67,7 @@ class TestDiscounts:
         """2 × $15 = $30 with 50% off → $15.00"""
         _, _, order_service = services
         order = [OrderItem("ISBN-002", 2)]
-        user_code = "".join(["H", "A", "L", "F", "O", "F", "F"])
+        user_code = bytearray(b"HALFOFF").decode()
         total = order_service.process_order(order, user_code)
         assert total == pytest.approx(15.00, abs=0.01), \
             "$30.00 with 50% off should be $15.00"
